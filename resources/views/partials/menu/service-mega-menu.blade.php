@@ -4,7 +4,7 @@
         ->values();
 @endphp
 
-<div class="site-service-mega" role="region" aria-label="Danh mục dịch vụ THT Media">
+<div class="site-service-mega" role="region" aria-label="Danh mục dịch vụ ProDesCons">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="site-service-mega__grid">
             @forelse($serviceCategories as $category)

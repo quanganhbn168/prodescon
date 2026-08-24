@@ -50,7 +50,7 @@
     <x-frontend.breadcrumb :items="array_values(
         array_filter([
             ['label' => 'Trang chủ', 'url' => route('home')],
-            ['label' => 'Dự án', 'url' => route('projects.index')],
+            ['label' => 'Mẫu nhà đẹp', 'url' => route('projects.index')],
             $project->category
                 ? [
                     'label' => $project->category->getTranslation('name', 'vi'),
@@ -65,7 +65,7 @@
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid items-start gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-8">
-                    @foreach ([['Bối cảnh và yêu cầu', $project->getTranslation('context', 'vi')], ['Giải pháp của THT Media', $project->getTranslation('solution', 'vi')]] as [$heading, $content])
+                    @foreach ([['Bối cảnh và yêu cầu', $project->getTranslation('context', 'vi')], ['Phương án ProDesCons đề xuất', $project->getTranslation('solution', 'vi')]] as [$heading, $content])
                         @if ($content)
                             <section class="case-section"><span class="eyebrow">{{ $heading }}</span>
                                 <div class="rich-content">{!! $content !!}</div>
@@ -140,7 +140,7 @@
                         </div>
                         <hr>
                         <h2>Đang chuẩn bị một dự án tương tự?</h2>
-                        <p>Gửi mục tiêu và phạm vi dự kiến để THT Media cùng làm rõ giải pháp.</p>
+                        <p>Gửi nhu cầu và phạm vi dự kiến để ProDesCons cùng làm rõ phương án.</p>
                         <a class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             href="#project-consultation">Trao đổi về dự án</a>
                     </div>
@@ -157,7 +157,7 @@
 
     @if ($relatedProjects->isNotEmpty())
         <section class="section-space section-muted">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8"><x-section-heading title="Dự án liên quan"
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8"><x-section-heading title="Mẫu nhà liên quan"
                     :href="route('projects.index')" />
                 <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     @foreach ($relatedProjects as $related)
@@ -173,7 +173,7 @@
             <div class="consultation-panel">
                 <div class="consultation-panel__intro"><span class="eyebrow">Bắt đầu trao đổi</span>
                     <h2>Cho chúng tôi biết mục tiêu dự án</h2>
-                    <p>THT Media sẽ liên hệ để làm rõ phạm vi, cách triển khai và các đầu việc cần bàn giao.</p>
+                    <p>ProDesCons sẽ liên hệ để làm rõ phạm vi, cách triển khai và các đầu việc cần chuẩn bị.</p>
                 </div>
                 <div>@include('partials.frontend.consultation-form', [
                     'extended' => true,

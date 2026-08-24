@@ -77,7 +77,7 @@ class PostController extends FrontendController
                 'image' => [$article['image']],
                 'datePublished' => $article['published_at'],
                 'dateModified' => $article['modified_at'],
-                'publisher' => config('app.name', 'THT Media VN'),
+                'publisher' => config('app.name', 'ProDesCons'),
             ]),
         ]);
     }

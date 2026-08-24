@@ -146,8 +146,9 @@ class ProjectForm
                                     ->minValue(1900)
                                     ->maxValue(2200),
                                 TextInput::make('video_url')
-                                    ->label('Video dự án')
+                                    ->label('Video thực tế (YouTube)')
                                     ->url()
+                                    ->helperText('Dán link YouTube để video xuất hiện tại trang chủ.')
                                     ->maxLength(2048),
                                 TextInput::make('sort_order')
                                     ->label('Thứ tự')

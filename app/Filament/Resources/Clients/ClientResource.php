@@ -20,11 +20,11 @@ class ClientResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-building-office-2';
 
-    protected static ?string $navigationLabel = 'Khách hàng & đối tác';
+    protected static ?string $navigationLabel = 'Đối tác';
 
-    protected static ?string $modelLabel = 'khách hàng / đối tác';
+    protected static ?string $modelLabel = 'đối tác';
 
-    protected static ?string $pluralModelLabel = 'khách hàng / đối tác';
+    protected static ?string $pluralModelLabel = 'đối tác';
 
     protected static string|UnitEnum|null $navigationGroup = 'Nội dung chính';
 

@@ -12,6 +12,6 @@ class ListPricingPlans extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Thêm gói bảng giá')];
+        return [CreateAction::make()->label('Thêm mẫu báo giá')];
     }
 }

@@ -18,7 +18,7 @@
 
 <x-frontend.breadcrumb :items="[
     ['label' => 'Trang chủ', 'url' => route('home')],
-    ['label' => 'Dự án', 'url' => route('projects.index')],
+    ['label' => 'Mẫu nhà đẹp', 'url' => route('projects.index')],
     ['label' => $categoryName],
 ]" />
 
@@ -36,7 +36,7 @@
             @forelse($projects as $project)
                 <div>@include('partials.frontend.project-card')</div>
             @empty
-                <div class="md:col-span-2 xl:col-span-3"><div class="empty-state"><i class="fa-solid fa-photo-film"></i><h2>Chưa có dự án phù hợp</h2><p>Danh mục này chưa có dự án hiển thị trên website.</p><a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('contact') }}">Nhận tư vấn</a></div></div>
+                <div class="md:col-span-2 xl:col-span-3"><div class="empty-state"><i class="fa-solid fa-photo-film"></i><h2>Chưa có mẫu nhà phù hợp</h2><p>Danh mục này chưa có mẫu nhà hiển thị trên website.</p><a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('contact') }}">Nhận tư vấn</a></div></div>
             @endforelse
         </div>
 

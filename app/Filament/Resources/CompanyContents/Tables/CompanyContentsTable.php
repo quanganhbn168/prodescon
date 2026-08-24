@@ -26,6 +26,10 @@ class CompanyContentsTable
                     ->searchable()
                     ->sortable()
                     ->wrap(),
+                TextColumn::make('type')
+                    ->label('Nhóm')
+                    ->getStateUsing(fn (CompanyContent $record): string => $record->typeLabel())
+                    ->badge(),
                 ToggleColumn::make('is_active')
                     ->label('Hiển thị'),
                 ToggleColumn::make('is_featured')

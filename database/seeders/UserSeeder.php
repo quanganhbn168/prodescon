@@ -27,8 +27,9 @@ class UserSeeder extends Seeder
             ->first();
 
         if ($superAdminRole) {
-            $admin = User::query()->updateOrCreate(['email' => $email], [
-                'name' => trim((string) env('ADMIN_NAME', 'Quản trị THT MEDIA VN')),
+            $admin = User::query()->create([
+                'email' => $email,
+                'name' => trim((string) env('ADMIN_NAME', 'Quản trị ProDesCons')),
                 'password' => Hash::make($password),
                 'email_verified_at' => now(),
                 'is_active' => true,

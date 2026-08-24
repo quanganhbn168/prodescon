@@ -197,12 +197,12 @@ class SettingsSchemaTest extends TestCase
         $this->actingAs($admin, 'admin')
             ->get('/admin/company-contents')
             ->assertOk()
-            ->assertSee('Nội dung công ty');
+            ->assertSee('Giới thiệu & Ban quản lý');
 
         $this->actingAs($admin, 'admin')
             ->get('/admin')
             ->assertOk()
-            ->assertSee('Nội dung công ty');
+            ->assertSee('Giới thiệu & Ban quản lý');
     }
 
     public function test_company_content_form_uses_curator_media_without_content_type(): void

@@ -8,6 +8,7 @@ use Awcodes\Curator\Components\Forms\CuratorPicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -30,6 +31,12 @@ class CompanyContentForm
                             Section::make('Nội dung công ty')
                                 ->icon('heroicon-o-building-office-2')
                                 ->schema([
+                                    Select::make('type')
+                                        ->label('Nhóm nội dung')
+                                        ->options(CompanyContent::TYPES)
+                                        ->default('article')
+                                        ->required()
+                                        ->native(false),
                                     TextInput::make('title.vi')
                                         ->label('Tiêu đề')
                                         ->required()

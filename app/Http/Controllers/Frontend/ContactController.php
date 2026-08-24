@@ -44,6 +44,6 @@ class ContactController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'THT Media đã nhận yêu cầu. Đội ngũ tư vấn sẽ liên hệ để làm rõ mục tiêu và phạm vi dự án.');
+        return redirect()->back()->with('success', 'ProDesCons đã nhận yêu cầu. Đội ngũ tư vấn sẽ liên hệ để làm rõ nhu cầu và phạm vi công việc.');
     }
 }

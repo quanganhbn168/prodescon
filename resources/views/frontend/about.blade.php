@@ -11,6 +11,7 @@
     $aboutImage = $siteAssets?->getFirstMediaUrl('about_image');
     $aboutContentGroups = $aboutContentGroups ?? collect();
     $aboutTeam = $aboutContentGroups->get('team', collect());
+    $aboutManagement = $aboutContentGroups->get('management', collect());
     $aboutFacilities = $aboutContentGroups->get('facility', collect());
     $aboutFaqs = $aboutContentGroups->get('faq', collect());
     $aboutArticles = $aboutContentGroups->get('article', collect());
@@ -18,7 +19,7 @@
 @include('partials.frontend.structured-data', ['schema' => \App\Support\SchemaMarkup::webPage($aboutPageLabel, $aboutPageIntro, route('about'))])
 
 @section('content')
-<section class="page-hero"><div class="container mx-auto px-4 sm:px-6 lg:px-8"><span class="eyebrow">{{ $aboutPageLabel }}</span><h1>{{ $aboutPageTitle }}</h1>@if($aboutPageIntro)<p>{{ $aboutPageIntro }}</p>@endif</div></section>
+<section class="page-hero"><div class="container mx-auto px-4 sm:px-6 lg:px-8"><h1>{{ $aboutPageTitle }}</h1>@if($aboutPageIntro)<p>{{ $aboutPageIntro }}</p>@endif</div></section>
 <x-frontend.breadcrumb :items="[['label' => 'Trang chủ', 'url' => route('home')], ['label' => $aboutPageLabel]]" />
 
 <section class="section-space">
@@ -43,6 +44,21 @@
 
         @if($coreValues)
             <div class="mt-12"><div class="mb-6 text-center"><h2 class="text-xl font-bold">Giá trị cốt lõi</h2></div>{!! $coreValues !!}</div>
+        @endif
+
+        @if($aboutManagement->isNotEmpty())
+            <section class="mt-12">
+                <x-section-heading title="Ban quản lý" />
+                <div class="grid gap-6 md:grid-cols-3">
+                    @foreach($aboutManagement as $member)
+                        <article class="content-card h-full">
+                            <i class="fa-solid fa-helmet-safety text-2xl text-primary" aria-hidden="true"></i>
+                            <h3 class="mt-4 text-lg font-bold"><a href="{{ route('about.content.show', ['slug' => $member->routeSlug('vi')]) }}">{{ $member->getTranslation('title', 'vi') }}</a></h3>
+                            @if(filled($member->getTranslation('summary', 'vi')))<p class="mt-3 text-muted">{{ $member->getTranslation('summary', 'vi') }}</p>@endif
+                        </article>
+                    @endforeach
+                </div>
+            </section>
         @endif
 
         @if($aboutTeam->isNotEmpty())
@@ -102,7 +118,7 @@
 
         @if($aboutArticles->isNotEmpty())
             <section class="mt-12">
-                <x-section-heading title="Bài viết về THT Media" />
+                <x-section-heading title="Góc nhìn từ ProDesCons" />
                 <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     @foreach($aboutArticles as $article)
                         <article class="content-card h-full">
@@ -129,5 +145,5 @@
     </div>
 </section>
 
-<section class="section-space pt-0"><div class="container mx-auto px-4 sm:px-6 lg:px-8"><div class="conversion-panel"><div><span class="eyebrow">Năng lực qua dự án thực tế</span><h2>Xem cách THT Media chuyển yêu cầu thành giải pháp triển khai</h2></div><div class="flex flex-wrap gap-2"><a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-white px-5 py-3 text-sm font-bold leading-tight text-ink shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-soft hover:text-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="{{ route('projects.index') }}">Xem dự án</a><a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('contact') }}">Nhận tư vấn</a></div></div></div></section>
+<section class="section-space pt-0"><div class="container mx-auto px-4 sm:px-6 lg:px-8"><div class="conversion-panel"><div><h2>Xem các mẫu nhà đẹp và cùng trao đổi phương án phù hợp.</h2></div><div class="flex flex-wrap gap-2"><a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-white px-5 py-3 text-sm font-bold leading-tight text-ink shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-soft hover:text-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" href="{{ route('projects.index') }}">Xem mẫu nhà</a><a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="{{ route('contact') }}">Nhận tư vấn</a></div></div></div></section>
 @endsection

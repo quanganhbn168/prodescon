@@ -22,7 +22,7 @@
                     @if($siteAssets?->getFirstMediaUrl('logo'))
                         <img src="{{ $siteAssets->getFirstMediaUrl('logo') }}" alt="{{ $website['name'] }}" width="310" height="92">
                     @else
-                        <span class="text-2xl font-extrabold text-primary">THT MEDIA VN</span>
+                        <img src="{{ asset('assets/images/prodescons/logo-prodescons.png') }}" alt="ProDesCons" width="310" height="92">
                     @endif
                 </a>
                 <button class="mobile-trigger lg:hidden" type="button" data-mobile-menu-open aria-controls="mobileMenu" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
@@ -37,9 +37,8 @@
                                 <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Trang chủ</a></li>
                                 <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Giới thiệu</a></li>
                                 <li class="site-navbar__item site-navbar__item--mega"><a class="site-navbar__link {{ request()->routeIs('services.*') ? 'active' : '' }}" href="{{ route('services.index') }}" aria-haspopup="true">Dịch vụ <i class="fa-solid fa-chevron-down ml-1 text-xs" aria-hidden="true"></i></a>@include('partials.menu.service-mega-menu')</li>
-                                <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('projects.*') ? 'active' : '' }}" href="{{ route('projects.index') }}">Dự án</a></li>
-                                <li class="site-navbar__item"><a class="site-navbar__link" href="{{ route('pricing') }}">Bảng giá</a></li>
-                                <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('news.*') ? 'active' : '' }}" href="{{ route('news.index') }}">Tin tức</a></li>
+                                <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('projects.*') ? 'active' : '' }}" href="{{ route('projects.index') }}">Mẫu nhà đẹp</a></li>
+                                <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('pricing*') ? 'active' : '' }}" href="{{ route('pricing') }}">Báo giá</a></li>
                                 <li class="site-navbar__item"><a class="site-navbar__link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Liên hệ</a></li>
                             @endif
                         </ul>
@@ -58,7 +57,7 @@
                 @if($siteAssets?->getFirstMediaUrl('logo'))
                     <img src="{{ $siteAssets->getFirstMediaUrl('logo') }}" alt="{{ $website['name'] }}" width="310" height="92">
                 @else
-                    <span>THT MEDIA VN</span>
+                    <img src="{{ asset('assets/images/prodescons/logo-prodescons.png') }}" alt="ProDesCons" width="310" height="92">
                 @endif
             </a>
             <button type="button" class="mobile-drawer__close" data-mobile-menu-close aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
@@ -71,9 +70,8 @@
                     <a class="mobile-menu-list__link" href="{{ route('home') }}">Trang chủ</a>
                     <a class="mobile-menu-list__link" href="{{ route('about') }}">Giới thiệu</a>
                     <a class="mobile-menu-list__link" href="{{ route('services.index') }}">Dịch vụ</a>
-                    <a class="mobile-menu-list__link" href="{{ route('projects.index') }}">Dự án</a>
-                    <a class="mobile-menu-list__link" href="{{ route('pricing') }}">Bảng giá</a>
-                    <a class="mobile-menu-list__link" href="{{ route('news.index') }}">Tin tức</a>
+                    <a class="mobile-menu-list__link" href="{{ route('projects.index') }}">Mẫu nhà đẹp</a>
+                    <a class="mobile-menu-list__link" href="{{ route('pricing') }}">Báo giá</a>
                     <a class="mobile-menu-list__link" href="{{ route('contact') }}">Liên hệ</a>
                 @endif
             </nav>

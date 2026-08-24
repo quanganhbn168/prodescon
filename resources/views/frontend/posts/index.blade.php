@@ -7,13 +7,13 @@
         'url' => route('content.show', ['domain' => $item['domain'] ?? 'tin-tuc', 'slug' => $item['slug']]),
     ])->all();
 @endphp
-@include('partials.frontend.structured-data', ['schema' => \App\Support\SchemaMarkup::collection('Tin tức và góc nhìn', 'Góc nhìn, kinh nghiệm và cập nhật mới từ THT Media.', $newsSchemaItems, route('news.index'))])
+@include('partials.frontend.structured-data', ['schema' => \App\Support\SchemaMarkup::collection('Tin tức và góc nhìn', 'Góc nhìn, kinh nghiệm và cập nhật mới từ ProDesCons.', $newsSchemaItems, route('news.index'))])
 
 @section('content')
 <section class="page-hero">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <h1>Tin tức và góc nhìn</h1>
-        <p>Tổng hợp tin tức, góc nhìn và nội dung mới từ THT MEDIA VN.</p>
+        <p>Tổng hợp tin tức, góc nhìn và nội dung mới từ ProDesCons.</p>
     </div>
 </section>
 <x-frontend.breadcrumb :items="[['label' => 'Trang chủ', 'url' => route('home')], ['label' => 'Tin tức']]" />

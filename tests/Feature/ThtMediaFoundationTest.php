@@ -2,18 +2,24 @@
 
 namespace Tests\Feature;
 
-use App\Models\PostCategory;
+use App\Models\PricingPlan;
+use App\Models\Project;
 use App\Models\Service;
 use App\Models\CompanyContent;
+use App\Models\Client;
+use App\Models\Slider;
+use App\Models\Testimonial;
 use App\Settings\CompanySettings;
 use App\Settings\ContactSettings;
 use App\Settings\HomepageSettings;
 use App\Settings\SeoSettings;
 use App\Settings\TrackingSettings;
 use App\Settings\WebsiteSettings;
+use App\Models\Post;
+use App\Models\PostCategory;
 use App\Services\CompanyContentService;
 use App\Services\WebsiteSettingsService;
-use Database\Seeders\ThtMediaFoundationSeeder;
+use Database\Seeders\ProdesconsFoundationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
@@ -23,49 +29,87 @@ class ThtMediaFoundationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_foundation_seeder_creates_the_tht_media_scaffold(): void
+    public function test_foundation_seeder_creates_the_prodescons_scaffold(): void
     {
-        $this->seed(ThtMediaFoundationSeeder::class);
+        $this->seed(ProdesconsFoundationSeeder::class);
 
-        $this->assertSame('THT MEDIA VN', app(CompanySettings::class)->company_name);
-        $this->assertSame('THT MEDIA VN', app(WebsiteSettings::class)->site_name['vi']);
+        $this->assertSame('CÔNG TY TNHH XÂY DỰNG PRODESCONS', app(CompanySettings::class)->company_name);
+        $this->assertSame('ProDesCons', app(WebsiteSettings::class)->site_name['vi']);
         $this->assertFalse(app(WebsiteSettings::class)->multilingual_enabled);
-        $this->assertNull(app(ContactSettings::class)->phone);
-        $this->assertSame('THT MEDIA VN', app(SeoSettings::class)->seo_title['vi']);
+        $this->assertSame('028.38405568', app(ContactSettings::class)->phone);
+        $this->assertSame('https://www.facebook.com/webappbacninh', app(ContactSettings::class)->facebook);
+        $this->assertSame('https://zalo.me/0965625210', app(ContactSettings::class)->zalo);
+        $this->assertSame('ProDesCons | Thiết kế và thi công nhà ở', app(SeoSettings::class)->seo_title['vi']);
         $this->assertContains('services', app(HomepageSettings::class)->homepage_sections);
         $this->assertContains('projects', app(HomepageSettings::class)->homepage_sections);
+        $this->assertContains('pricing', app(HomepageSettings::class)->homepage_sections);
         $this->assertContains('consultation', app(HomepageSettings::class)->homepage_sections);
-        $this->assertSame(8, Service::query()->count());
-        $this->assertDatabaseHas('slugs', [
-            'slug' => 'tin-tuc',
-            'sluggable_type' => PostCategory::class,
-        ]);
+        $this->assertSame([
+            ['value' => '200', 'suffix' => '+', 'label' => 'Dự án', 'icon' => 'fa-solid fa-building'],
+            ['value' => '1000', 'suffix' => '+', 'label' => 'Mẫu nhà đẹp', 'icon' => 'fa-solid fa-compass-drafting'],
+            ['value' => '500', 'suffix' => '+', 'label' => 'Khách hàng', 'icon' => 'fa-solid fa-users'],
+            ['value' => '6', 'suffix' => '+', 'label' => 'Dịch vụ chính', 'icon' => 'fa-solid fa-screwdriver-wrench'],
+        ], app(HomepageSettings::class)->homepage_stats);
+        $this->assertSame(['vi' => 'Về chúng tôi'], app(HomepageSettings::class)->homepage_about_title);
+        $this->assertSame(6, Service::query()->count());
+        $this->assertSame(4, Project::query()->count());
+        $this->assertSame(4, PricingPlan::query()->count());
+        $this->assertSame(10, Post::query()->count());
+        $this->assertSame(2, PostCategory::query()->where('is_home', true)->count());
+        $this->assertSame(6, Client::query()->count());
+        $this->assertSame(3, Testimonial::query()->count());
+        $this->assertSame(1, Slider::query()->where('key', 'homepage_hero')->count());
+        $this->assertSame(3, CompanyContent::query()->where('type', 'management')->count());
 
         foreach (['products', 'brands', 'orders', 'payments', 'carts', 'combos', 'contact_channels'] as $table) {
-            $this->assertFalse(Schema::hasTable($table), "Bảng {$table} không thuộc khung THTMedia.");
+            $this->assertFalse(Schema::hasTable($table), "Bảng {$table} không thuộc khung ProDesCons.");
         }
     }
 
-    public function test_foundation_seeder_is_idempotent_and_preserves_cms_content(): void
+    public function test_foundation_seeder_populates_a_fresh_database_with_starter_content(): void
     {
-        PostCategory::query()->create([
-            'name' => ['vi' => 'Danh mục quản trị'],
-            'is_active' => true,
-            'sort_order' => 20,
-        ]);
+        $this->seed(ProdesconsFoundationSeeder::class);
 
-        $this->seed(ThtMediaFoundationSeeder::class);
-        $this->seed(ThtMediaFoundationSeeder::class);
-
-        $this->assertDatabaseCount('post_categories', 2);
-        $this->assertSame(1, PostCategory::query()->where('name->vi', 'Danh mục quản trị')->count());
+        $this->assertDatabaseCount('company_contents', 3);
+        $this->assertDatabaseCount('posts', 10);
+        $this->assertDatabaseCount('clients', 6);
+        $this->assertDatabaseCount('testimonials', 3);
+        $this->assertSame(3, CompanyContent::query()->where('type', 'management')->count());
     }
 
-    public function test_public_home_uses_the_tht_media_identity(): void
+    public function test_public_home_uses_the_prodescons_identity(): void
     {
         $this->seed();
+        Project::query()->firstOrFail()->update([
+            'video_url' => 'https://www.youtube.com/watch?v=homevideotest',
+        ]);
 
-        $this->get(route('home'))->assertOk()->assertSee('THT MEDIA VN');
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('ProDesCons')
+            ->assertSee('data-home-hero-swiper', false)
+            ->assertSee('Dự án')
+            ->assertSee('Dịch vụ')
+            ->assertSee('data-home-counter="200"', false)
+            ->assertSee('data-home-counter="1000"', false)
+            ->assertSee('data-home-counter="500"', false)
+            ->assertSee('prodescons-profile.pdf', false)
+            ->assertSee('Liên hệ với ProDesCons')
+            ->assertSee('data-home-service-accordion', false)
+            ->assertDontSee('data-home-tabs="services"', false)
+            ->assertSee('data-home-parallax', false)
+            ->assertSee('Đối tác vật liệu & hoàn thiện')
+            ->assertSee('Gia chủ nhà phố')
+            ->assertSee('home-videos', false)
+            ->assertSee('glightbox', false)
+            ->assertSee('Tin tức &amp; kinh nghiệm', false)
+            ->assertSee('home-news-layout', false)
+            ->assertSee('Kinh nghiệm xây nhà')
+            ->assertSee('Sự kiện &amp; hoạt động', false)
+            ->assertSee('5 bước chuẩn bị trước khi xây nhà')
+            ->assertSee('home-why__title', false)
+            ->assertSee('why-prodescons-background.png', false)
+            ->assertSee('contact-prodescons-background.png', false);
     }
 
     public function test_about_page_renders_company_content_records(): void
@@ -88,9 +132,9 @@ class ThtMediaFoundationTest extends TestCase
         ]);
         CompanyContent::query()->create([
             'type' => 'faq',
-            'slug' => 'tht-media-trien-khai-tu-giai-doan-nao',
-            'title' => ['vi' => 'THT Media nhận triển khai từ giai đoạn nào?'],
-            'content' => ['vi' => '<p>Từ định hướng, sản xuất đến bàn giao.</p>'],
+            'slug' => 'prodescons-trien-khai-tu-giai-doan-nao',
+            'title' => ['vi' => 'ProDesCons triển khai từ giai đoạn nào?'],
+            'content' => ['vi' => '<p>Từ tư vấn phương án đến nghiệm thu hạng mục.</p>'],
             'is_active' => true,
         ]);
 
@@ -98,8 +142,8 @@ class ThtMediaFoundationTest extends TestCase
             ->assertOk()
             ->assertSee('Đội ngũ sản xuất')
             ->assertSee('Studio sản xuất')
-            ->assertSee('THT Media nhận triển khai từ giai đoạn nào?')
-            ->assertSee('Từ định hướng, sản xuất đến bàn giao.');
+            ->assertSee('ProDesCons triển khai từ giai đoạn nào?')
+            ->assertSee('Từ tư vấn phương án đến nghiệm thu hạng mục.');
     }
 
     public function test_company_content_has_an_article_like_detail_page(): void
@@ -110,7 +154,7 @@ class ThtMediaFoundationTest extends TestCase
             'type' => 'article',
             'slug' => 'cau-chuyen-thuong-hieu',
             'title' => ['vi' => 'Câu chuyện thương hiệu'],
-            'summary' => ['vi' => 'Một câu chuyện ngắn về THT Media.'],
+            'summary' => ['vi' => 'Một câu chuyện ngắn về ProDesCons.'],
             'content' => ['vi' => '<p>Nội dung bài viết công ty.</p>'],
             'is_active' => true,
         ]);

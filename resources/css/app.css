@@ -18,17 +18,17 @@
 @theme {
   --font-sans: "Roboto", Arial, sans-serif;
   --font-display: "Montserrat", Arial, sans-serif;
-  --color-primary: #247138;
-  --color-primary-hover: #1d5d2d;
-  --color-primary-soft: #eef7e8;
-  --color-secondary: #f68e1e;
-  --color-secondary-soft: #fff6e9;
-  --color-accent: #a4cf59;
-  --color-accent-light: #d8ff96;
-  --color-ink: #1f2b25;
-  --color-muted: #68756c;
-  --color-line: #e4ece2;
-  --color-canvas: #f7faf5;
+  --color-primary: #1267b2;
+  --color-primary-hover: #0d4f8b;
+  --color-primary-soft: #eaf6ff;
+  --color-secondary: #e6354b;
+  --color-secondary-soft: #fff0f3;
+  --color-accent: #55bee9;
+  --color-accent-light: #bae8ff;
+  --color-ink: #15304e;
+  --color-muted: #5d6f84;
+  --color-line: #d8e4f0;
+  --color-canvas: #f6faff;
 }
 
 @import "../../public/assets/css/style.css";
@@ -80,16 +80,16 @@
   width: 100%;
   min-height: 3rem;
   padding: .75rem 1rem;
-  color: var(--ink-color, #1f2b25);
+  color: var(--ink-color, #15304e);
   background-color: #fff;
-  border: 1px solid var(--line-color, #e4ece2);
+  border: 1px solid var(--line-color, #d8e4f0);
   border-radius: .75rem;
   outline: 0;
   transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
 .ui-input::placeholder {
-  color: color-mix(in srgb, var(--muted-color, #68756c) 70%, transparent);
+  color: color-mix(in srgb, var(--muted-color, #5d6f84) 70%, transparent);
 }
 
 .ui-input:hover,
@@ -99,8 +99,8 @@
 
 .ui-input:focus,
 .ui-select:focus {
-  border-color: var(--primary-color, #247138);
-  box-shadow: 0 0 0 .25rem rgb(36 113 56 / .1);
+  border-color: var(--primary-color, #1267b2);
+  box-shadow: 0 0 0 .25rem rgb(18 103 178 / .1);
 }
 
 .ui-input:disabled,
@@ -117,5 +117,5 @@ textarea.ui-input {
 
 .comments-form .ui-input,
 .comments-form .ui-select {
-  border-color: var(--line-color, #e4ece2);
+  border-color: var(--line-color, #d8e4f0);
 }

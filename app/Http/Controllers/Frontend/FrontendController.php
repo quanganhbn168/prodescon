@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Models\PostCategory;
 use Illuminate\Support\Collection;
 
 abstract class FrontendController extends Controller
@@ -25,6 +26,34 @@ abstract class FrontendController extends Controller
             ->map(fn (Post $post) => $this->presentNewsCard($post));
     }
 
+    /**
+     * Các chuyên mục được chọn hiển thị trang chủ, giữ thứ tự quản trị và bài viết mới nhất trong từng mục.
+     */
+    protected function homeNewsCategories(int $articlesPerCategory = 4): Collection
+    {
+        return PostCategory::query()
+            ->where('is_active', true)
+            ->where('is_home', true)
+            ->whereHas('posts', fn ($query) => $query->where('is_active', true)->visibleOnSite())
+            ->with(['posts' => fn ($query) => $query
+                ->where('is_active', true)
+                ->visibleOnSite()
+                ->with(['category.slugs', 'image', 'slugs'])
+                ->orderByDesc('is_featured')
+                ->latest('published_at')])
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (PostCategory $category): array => [
+                'name' => $category->getTranslation('name', 'vi'),
+                'description' => strip_tags((string) $category->getTranslation('description', 'vi')),
+                'articles' => $category->posts
+                    ->take($articlesPerCategory)
+                    ->map(fn (Post $post): array => $this->presentNewsCard($post))
+                    ->values(),
+            ]);
+    }
+
     private function newsQuery()
     {
         return Post::query()
@@ -34,7 +63,7 @@ abstract class FrontendController extends Controller
             ->latest('published_at');
     }
 
-    private function presentNewsCard(Post $post): array
+    protected function presentNewsCard(Post $post): array
     {
         return [
             'domain' => $post->category?->slug ?: 'tin-tuc',

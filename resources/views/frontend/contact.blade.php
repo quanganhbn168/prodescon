@@ -1,12 +1,12 @@
 @extends('layouts.master')
 
 @section('title', 'Liên hệ tư vấn — ' . $website['name'])
-@section('meta_description', 'Gửi yêu cầu tư vấn dịch vụ truyền thông, sản xuất hình ảnh, sự kiện và thương hiệu tới THT Media.')
-@include('partials.frontend.structured-data', ['schema' => \App\Support\SchemaMarkup::webPage('Liên hệ tư vấn', 'Gửi yêu cầu tư vấn dịch vụ truyền thông tới THT Media.', route('contact'))])
+@section('meta_description', 'Gửi yêu cầu tư vấn thiết kế, thi công hoặc cải tạo nhà ở tới ProDesCons.')
+@include('partials.frontend.structured-data', ['schema' => \App\Support\SchemaMarkup::webPage('Liên hệ tư vấn', 'Gửi yêu cầu tư vấn thiết kế, thi công hoặc cải tạo nhà ở tới ProDesCons.', route('contact'))])
 
 @section('content')
 <section class="page-hero">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8"><span class="eyebrow">Liên hệ</span><h1>Cùng làm rõ nhu cầu trước khi bắt đầu</h1><p>Chia sẻ mục tiêu, phạm vi và thời gian dự kiến. THT Media sẽ liên hệ để trao đổi hướng triển khai phù hợp.</p></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8"><h1>Cùng làm rõ nhu cầu trước khi bắt đầu.</h1><p>Chia sẻ khu đất, hiện trạng hoặc hạng mục cần tư vấn. ProDesCons sẽ liên hệ để trao đổi phương án phù hợp.</p></div>
 </section>
 
 <x-frontend.breadcrumb :items="[['label' => 'Trang chủ', 'url' => route('home')], ['label' => 'Liên hệ']]" />
@@ -19,10 +19,10 @@
                     @if($siteAssets?->getFirstMediaUrl('logo_footer') ?: $siteAssets?->getFirstMediaUrl('logo'))
                         <img class="footer-logo mb-4" src="{{ $siteAssets->getFirstMediaUrl('logo_footer') ?: $siteAssets->getFirstMediaUrl('logo') }}" alt="{{ $website['name'] }}" width="310" height="92">
                     @else
-                        <div class="mb-6 text-2xl font-extrabold text-white">THT MEDIA VN</div>
+                        <img class="footer-logo mb-4" src="{{ asset('assets/images/prodescons/logo-prodescons.png') }}" alt="ProDesCons" width="310" height="92">
                     @endif
                     <h2 class="text-lg font-bold">{{ $website['company'] }}</h2>
-                    <p class="text-white/60">Đầu mối tiếp nhận yêu cầu tư vấn, báo giá và hợp tác truyền thông.</p>
+                    <p class="text-white/60">Đầu mối tiếp nhận yêu cầu tư vấn, báo giá và hợp tác về thiết kế, thi công nhà ở.</p>
                     @if($website['address'])<div class="contact-info-row"><i class="fa-solid fa-location-dot"></i><span>{{ $website['address'] }}</span></div>@endif
                     @php($contactPhones = $website['phones'] ?? [])
                     @if(empty($contactPhones) && $website['phone'])
@@ -38,9 +38,8 @@
             </div>
             <div class="lg:col-span-8">
                 <div class="content-card consultation-card">
-                    <span class="eyebrow">Thông tin dự án</span>
                     <h2>Chúng tôi có thể hỗ trợ gì?</h2>
-                    <p class="text-muted">Các trường về ngân sách và thời gian giúp đội ngũ chuẩn bị cuộc trao đổi sát hơn; anh/chị có thể để trống nếu chưa xác định.</p>
+                    <p class="text-muted">Các thông tin về khu đất, hiện trạng, ngân sách và thời gian giúp đội ngũ chuẩn bị cuộc trao đổi sát hơn; anh/chị có thể để trống nếu chưa xác định.</p>
                     @if(session('success'))<div class="ui-alert ui-alert--success">{{ session('success') }}</div>@endif
                     @if($errors->any())<div class="ui-alert ui-alert--error">{{ $errors->first() }}</div>@endif
                     @include('partials.frontend.consultation-form', ['extended' => true, 'formId' => 'contact', 'selectedServiceId' => request('service')])

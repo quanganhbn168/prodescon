@@ -10,10 +10,10 @@ return new class extends SettingsMigration
             'vi' => 'Giới thiệu',
         ]);
         $this->migrator->add('about.about_page_title', [
-            'vi' => 'Năng lực, cách làm và những giá trị THT Media theo đuổi',
+            'vi' => 'Cách ProDesCons đồng hành cùng gia chủ từ ý tưởng đến bàn giao',
         ]);
         $this->migrator->add('about.about_page_intro', [
-            'vi' => 'THT Media đồng hành cùng doanh nghiệp từ định hướng, sản xuất đến bàn giao sản phẩm truyền thông.',
+            'vi' => 'Tập trung vào giải pháp nhà ở phù hợp với nhu cầu thực tế và quá trình triển khai minh bạch.',
         ]);
     }
 };

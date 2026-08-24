@@ -13,8 +13,10 @@
 /.zed
 /auth.json
 /public/storage
+/public/media
 /public/build
 /node_modules
+/.pnpm-store
 /storage/*.key
 /storage/pail
 /vendor

@@ -20,11 +20,11 @@ class ProjectResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-briefcase';
 
-    protected static ?string $navigationLabel = 'Dự án';
+    protected static ?string $navigationLabel = 'Mẫu nhà đẹp';
 
-    protected static ?string $modelLabel = 'dự án';
+    protected static ?string $modelLabel = 'mẫu nhà';
 
-    protected static ?string $pluralModelLabel = 'dự án';
+    protected static ?string $pluralModelLabel = 'mẫu nhà';
 
     protected static string|UnitEnum|null $navigationGroup = 'Nội dung chính';
 

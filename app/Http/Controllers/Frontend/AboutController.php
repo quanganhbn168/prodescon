@@ -22,7 +22,7 @@ class AboutController extends FrontendController
         return view('frontend.about', [
             'aboutSettings' => $settings,
             'aboutPageLabel' => $this->localized($settings->about_page_label, 'Giới thiệu'),
-            'aboutPageTitle' => $this->localized($settings->about_page_title, 'Năng lực, cách làm và những giá trị THT Media theo đuổi'),
+            'aboutPageTitle' => $this->localized($settings->about_page_title, 'Cách ProDesCons đồng hành cùng gia chủ từ ý tưởng đến bàn giao'),
             'aboutPageIntro' => $this->localized($settings->about_page_intro, ''),
             'aboutContentGroups' => $companyContents->groupBy('type'),
         ]);

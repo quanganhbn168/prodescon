@@ -20,11 +20,11 @@ class PricingPlanResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
-    protected static ?string $navigationLabel = 'Bảng giá';
+    protected static ?string $navigationLabel = 'Báo giá';
 
-    protected static ?string $modelLabel = 'gói bảng giá';
+    protected static ?string $modelLabel = 'mẫu báo giá';
 
-    protected static ?string $pluralModelLabel = 'gói bảng giá';
+    protected static ?string $pluralModelLabel = 'mẫu báo giá';
 
     protected static string|UnitEnum|null $navigationGroup = 'Nội dung website';
 

@@ -43,14 +43,22 @@ class SiteMenuSliderTest extends TestCase
     public function test_homepage_uses_the_active_homepage_slider(): void
     {
         $slider = Slider::query()->where('key', SliderType::HomepageHero->value)->firstOrFail();
-        $slider->items()->create([
+        $item = $slider->items()->create([
             'title' => ['vi' => 'Nội dung nổi bật THTMedia'],
             'sub_title' => ['vi' => 'Khung nội dung truyền thông'],
             'sort_order' => 1,
             'is_active' => true,
         ]);
 
-        $response = $this->get(route('home'))->assertOk();
+        $item
+            ->addMedia(public_path('assets/images/prodescons/mau-nha-pho-3-tang.png'))
+            ->preservingOriginal()
+            ->toMediaCollection('slide_image');
+
+        $response = $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-home-hero-swiper', false)
+            ->assertSee('Nội dung nổi bật THTMedia');
         $this->assertSame($slider->id, $response->viewData('heroSlider')->id);
     }
 

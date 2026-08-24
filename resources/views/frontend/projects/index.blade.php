@@ -1,8 +1,7 @@
 @extends('layouts.master')
 
-@section('title', 'Dự án đã thực hiện — ' . $website['name'])
-@section('meta_description', 'Các dự án truyền thông, sản xuất hình ảnh, sự kiện và thương hiệu do THT Media triển
-    khai.')
+@section('title', 'Mẫu nhà đẹp — ' . $website['name'])
+@section('meta_description', 'Các mẫu nhà đẹp tham khảo về phong cách, công năng và không gian sống từ ProDesCons.')
     @php
         $projectSchemaItems = $projects
             ->getCollection()
@@ -16,8 +15,8 @@
     @endphp
     @include('partials.frontend.structured-data', [
         'schema' => \App\Support\SchemaMarkup::collection(
-            'Dự án đã thực hiện',
-            'Các dự án truyền thông, sản xuất hình ảnh, sự kiện và thương hiệu do THT Media triển khai.',
+            'Mẫu nhà đẹp',
+            'Các mẫu nhà đẹp tham khảo về phong cách, công năng và không gian sống từ ProDesCons.',
             $projectSchemaItems,
             route('projects.index')),
     ])
@@ -25,13 +24,12 @@
 @section('content')
     <section class="page-hero page-hero--portfolio">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <span class="eyebrow">Dự án đã thực hiện</span>
-            <h1>Năng lực được chứng minh bằng công việc thực tế</h1>
-            <p>Khám phá cách THT Media tiếp nhận yêu cầu, xây dựng giải pháp và triển khai từng dự án truyền thông.</p>
+            <h1>Mẫu nhà đẹp để cùng trao đổi phương án thực tế.</h1>
+            <p>Các mẫu là gợi ý ban đầu về phong cách, công năng và cách tổ chức không gian. ProDesCons sẽ điều chỉnh theo khu đất và nhu cầu của gia chủ.</p>
         </div>
     </section>
 
-    <x-frontend.breadcrumb :items="[['label' => 'Trang chủ', 'url' => route('home')], ['label' => 'Dự án']]" />
+    <x-frontend.breadcrumb :items="[['label' => 'Trang chủ', 'url' => route('home')], ['label' => 'Mẫu nhà đẹp']]" />
 
     <section class="section-space">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,7 +67,7 @@
                 <div class="flex flex-wrap items-center gap-2 md:col-span-2 xl:col-span-1">
                     <button
                         class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-transparent bg-ink px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-black hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:w-auto"
-                        type="submit">Lọc dự án</button>
+                        type="submit">Lọc mẫu nhà</button>
                     @if (request()->hasAny(['category', 'service', 'industry']))
                         <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-bold text-primary transition duration-200 hover:-translate-y-px hover:bg-primary-soft hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             href="{{ route('projects.index') }}">Xóa bộ lọc</a>
@@ -83,8 +81,8 @@
                 @empty
                     <div class="md:col-span-2 xl:col-span-3">
                         <div class="empty-state"><i class="fa-solid fa-photo-film"></i>
-                            <h2>Chưa có dự án phù hợp</h2>
-                            <p>Hãy thử bỏ bớt điều kiện lọc hoặc trao đổi trực tiếp với THT Media về nhu cầu của anh/chị.
+                            <h2>Chưa có mẫu phù hợp</h2>
+                            <p>Hãy thử bỏ bớt điều kiện lọc hoặc trao đổi trực tiếp với ProDesCons về nhu cầu của anh/chị.
                             </p><a
                                 class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-primary px-5 py-3 text-sm font-bold leading-tight text-white shadow-sm transition duration-200 hover:-translate-y-px hover:bg-primary-hover hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                                 href="{{ route('contact') }}">Nhận tư vấn</a>

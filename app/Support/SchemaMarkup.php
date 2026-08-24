@@ -17,7 +17,7 @@ class SchemaMarkup
         ?array $rating = null,
     ): array {
         $siteUrl = rtrim(url('/'), '/');
-        $siteName = trim((string) ($website['name'] ?? 'THT Media VN')) ?: 'THT Media VN';
+        $siteName = trim((string) ($website['name'] ?? 'ProDesCons')) ?: 'ProDesCons';
         $organizationName = trim((string) ($website['company'] ?? '')) ?: $siteName;
         $organizationDescription = trim((string) ($website['seo_description'] ?? $website['tagline'] ?? ''));
         $pageTitle = trim((string) ($pageTitle ?: ($website['seo_title'] ?? $siteName))) ?: $siteName;
@@ -173,11 +173,11 @@ class SchemaMarkup
             'dateModified' => $data['dateModified'] ?? null,
             'author' => [
                 '@type' => 'Organization',
-                'name' => $data['author'] ?? 'THT Media VN',
+                'name' => $data['author'] ?? 'ProDesCons',
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => $data['publisher'] ?? 'THT Media VN',
+                'name' => $data['publisher'] ?? 'ProDesCons',
                 'url' => url('/'),
             ],
             'inLanguage' => self::language(),
@@ -199,7 +199,7 @@ class SchemaMarkup
             'image' => $image,
             'provider' => [
                 '@type' => 'Organization',
-                'name' => 'THT Media VN',
+                'name' => 'ProDesCons',
                 'url' => url('/'),
             ],
             'aggregateRating' => self::aggregateRating($rating),
@@ -238,7 +238,7 @@ class SchemaMarkup
                 'url' => $url,
                 'image' => $image ?: null,
                 'about' => $client !== '' ? ['@type' => 'Organization', 'name' => $client] : null,
-                'creator' => ['@type' => 'Organization', 'name' => 'THT Media VN', 'url' => url('/')],
+                'creator' => ['@type' => 'Organization', 'name' => 'ProDesCons', 'url' => url('/')],
                 'keywords' => $services ?: null,
                 'aggregateRating' => self::aggregateRating($data['rating'] ?? null),
                 'mainEntityOfPage' => ['@id' => $url.'#webpage'],

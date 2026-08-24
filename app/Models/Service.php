@@ -17,9 +17,9 @@ class Service extends Model implements HasMedia
     use HasComments, HasSlug, HasTranslations, InteractsWithMedia, SoftDeletes;
 
     public const GROUPS = [
-        'production' => 'Sản xuất hình ảnh',
-        'marketing' => 'Truyền thông và marketing',
-        'event_brand' => 'Sự kiện và thương hiệu',
+        'design_legal' => 'Thiết kế & pháp lý',
+        'construction' => 'Thi công xây dựng',
+        'interior_renovation' => 'Nội thất & cải tạo',
     ];
 
     protected $fillable = [

@@ -11,10 +11,14 @@ Route::get('/gioi-thieu', [Frontend\AboutController::class, 'index'])->name('abo
 Route::get('/gioi-thieu/{slug}', [Frontend\CompanyContentController::class, 'show'])->name('about.content.show');
 Route::get('/dich-vu', [Frontend\ServiceController::class, 'index'])->name('services.index');
 Route::get('/dich-vu/{slug}', [Frontend\ServiceController::class, 'resolve'])->name('services.show');
-Route::get('/du-an', [Frontend\ProjectController::class, 'index'])->name('projects.index');
-Route::get('/du-an/{slug}', [Frontend\ProjectController::class, 'resolve'])->name('projects.show');
-Route::get('/khach-hang', [Frontend\ClientController::class, 'index'])->name('clients.index');
-Route::get('/bang-gia', [Frontend\PricingController::class, 'index'])->name('pricing');
+Route::get('/mau-nha-dep', [Frontend\ProjectController::class, 'index'])->name('projects.index');
+Route::get('/mau-nha-dep/{slug}', [Frontend\ProjectController::class, 'resolve'])->name('projects.show');
+Route::redirect('/du-an', '/mau-nha-dep')->name('projects.legacy');
+Route::get('/du-an/{slug}', fn (string $slug) => redirect()->route('projects.show', $slug))->name('projects.legacy.show');
+Route::get('/doi-tac', [Frontend\ClientController::class, 'index'])->name('clients.index');
+Route::redirect('/khach-hang', '/doi-tac')->name('clients.legacy');
+Route::get('/bao-gia', [Frontend\PricingController::class, 'index'])->name('pricing');
+Route::redirect('/bang-gia', '/bao-gia')->name('pricing.legacy');
 Route::get('/tin-tuc', [Frontend\PostController::class, 'index'])->name('news.index');
 Route::get('/tin-tuc/{slug}', [Frontend\SlugController::class, 'show'])->name('news.show');
 Route::get('/lien-he', [Frontend\ContactController::class, 'index'])->name('contact');

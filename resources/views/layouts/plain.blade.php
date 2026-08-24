@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
-    <title>@yield('title', config('app.name', 'THT MEDIA VN'))</title>
+    <title>@yield('title', config('app.name', 'ProDesCons'))</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     @vite('resources/css/app.css')
     <style>html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8fafc;color:#172033}a{color:inherit}</style>

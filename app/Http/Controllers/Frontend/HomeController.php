@@ -6,6 +6,7 @@ use App\Enums\SliderType;
 use App\Models\Client;
 use App\Models\PricingPlan;
 use App\Models\Project;
+use App\Models\Service;
 use App\Models\SiteAsset;
 use App\Models\Slider;
 use App\Models\Testimonial;
@@ -22,11 +23,7 @@ class HomeController extends FrontendController
 {
     public function index(): View
     {
-        $newsItems = $this->homeNews(3);
-
-        if ($newsItems->isEmpty()) {
-            $newsItems = $this->news(3);
-        }
+        $homeNewsCategories = $this->homeNewsCategories();
 
         $website = app(WebsiteSettingsService::class)->all();
         $contactPhones = $this->homeContactPhones($website);
@@ -43,16 +40,20 @@ class HomeController extends FrontendController
             ->map(fn (string $reason): string => trim($reason))
             ->filter()
             ->values();
+        $homepageProcess = collect(preg_split('/\R/u', (string) data_get($homepageSettings?->homepage_process, 'vi', '')) ?: [])
+            ->map(fn (string $step): string => trim($step))
+            ->filter()
+            ->values();
         $homepageReasonIcons = [
-            'fa-solid fa-bullseye',
-            'fa-solid fa-people-group',
-            'fa-solid fa-list-check',
-            'fa-solid fa-circle-check',
+            asset('assets/images/prodescons/why-icons/site-plan.svg'),
+            asset('assets/images/prodescons/why-icons/scope-document.svg'),
+            asset('assets/images/prodescons/why-icons/build-quality.svg'),
+            asset('assets/images/prodescons/why-icons/handover-key.svg'),
         ];
-        $homepageAboutTitle = trim((string) data_get($homepageSettings?->homepage_about_title, 'vi', 'Công ty TNHH THT Media'));
-        $homepageAboutText = trim((string) data_get($homepageSettings?->homepage_about_text, 'vi', 'THT Media xây dựng một hệ sinh thái sản xuất truyền thông thực tế cho doanh nghiệp, tổ chức và thương hiệu cá nhân.'));
-        $homepageAboutSupportingText = trim((string) data_get($homepageSettings?->homepage_about_supporting_text, 'vi', 'Nhân sự in-house, thiết bị chủ động và quy trình rõ ràng giúp mỗi brief được chuyển thành nội dung có thể sử dụng ngay.'));
-        $homepageAboutImage = $siteAssets?->getFirstMediaUrl('about_image') ?: asset('assets/images/home-demo/team.jpg');
+        $homepageAboutTitle = trim((string) data_get($homepageSettings?->homepage_about_title, 'vi', 'ProDesCons — thiết kế và thi công nhà ở theo nhu cầu thực tế.'));
+        $homepageAboutText = trim((string) data_get($homepageSettings?->homepage_about_text, 'vi', 'Chúng tôi đồng hành từ tư vấn mặt bằng, thiết kế, dự toán đến tổ chức thi công và bàn giao nhà ở.'));
+        $homepageAboutSupportingText = trim((string) data_get($homepageSettings?->homepage_about_supporting_text, 'vi', 'Mỗi hạng mục được làm rõ phạm vi, vật tư và tiến độ để gia chủ chủ động trong suốt quá trình triển khai.'));
+        $homepageAboutImage = $siteAssets?->getFirstMediaUrl('about_image') ?: asset('assets/images/prodescons/mau-villa-hien-dai.png');
         $heroSlider = Slider::activeFor(SliderType::HomepageHero);
         $homeProjects = Project::query()
             ->visibleOnSite()
@@ -62,6 +63,103 @@ class HomeController extends FrontendController
             ->latest('published_at')
             ->take(12)
             ->get();
+        $projectFallbackImages = [
+            asset('assets/images/prodescons/mau-nha-pho-3-tang.png'),
+            asset('assets/images/prodescons/mau-nha-vuon-1-tang.png'),
+            asset('assets/images/prodescons/mau-biet-thu-mai-nhat.png'),
+            asset('assets/images/prodescons/mau-villa-hien-dai.png'),
+        ];
+        $homeProjects->each(function (Project $project, int $index) use ($projectFallbackImages): void {
+            $project->setAttribute(
+                'card_image',
+                $project->cover?->url
+                    ?: $project->getFirstMediaUrl('cover')
+                    ?: $projectFallbackImages[$index % count($projectFallbackImages)],
+            );
+        });
+        $homeHeroImage = $homeProjects->first()?->cover?->url
+            ?: $homeProjects->first()?->getFirstMediaUrl('cover')
+            ?: asset('assets/images/prodescons/mau-nha-pho-3-tang.png');
+        $defaultHeroTitle = 'Thiết kế và thi công nhà ở rõ ràng từ bản vẽ đến bàn giao.';
+        $defaultHeroSubtitle = 'ProDesCons giúp gia chủ hình dung ngôi nhà, kiểm soát phạm vi triển khai và chọn phương án phù hợp với nhu cầu thực tế.';
+        $defaultHeroButtons = [
+            ['text' => 'Nhận báo giá tham khảo', 'link' => route('pricing')],
+            ['text' => 'Xem dự án mẫu', 'link' => '#home-projects'],
+        ];
+        $homeHeroSlides = collect($heroSlider?->items ?? [])
+            ->map(function ($item) use ($defaultHeroTitle, $defaultHeroSubtitle, $defaultHeroButtons): ?array {
+                $image = $item->getFirstMediaUrl('slide_image');
+
+                if (! filled($image)) {
+                    return null;
+                }
+
+                $buttons = collect($item->buttons ?? [])
+                    ->map(function (mixed $button): ?array {
+                        $text = trim((string) (data_get($button, 'text.vi') ?: data_get($button, 'text')));
+                        $link = trim((string) data_get($button, 'link'));
+
+                        return filled($text) && filled($link) ? ['text' => $text, 'link' => $link] : null;
+                    })
+                    ->filter()
+                    ->values()
+                    ->all();
+
+                return [
+                    'image' => $image,
+                    'mobile_image' => $item->getFirstMediaUrl('slide_image_mobile') ?: null,
+                    'title' => trim((string) $item->getTranslation('title', 'vi')) ?: $defaultHeroTitle,
+                    'sub_title' => trim((string) $item->getTranslation('sub_title', 'vi')) ?: $defaultHeroSubtitle,
+                    'buttons' => $buttons ?: $defaultHeroButtons,
+                ];
+            })
+            ->filter()
+            ->values();
+
+        if ($homeHeroSlides->isEmpty()) {
+            $homeHeroSlides = collect([[
+                'image' => $homeHeroImage,
+                'mobile_image' => null,
+                'title' => $defaultHeroTitle,
+                'sub_title' => $defaultHeroSubtitle,
+                'buttons' => $defaultHeroButtons,
+            ]]);
+        }
+        $homeServices = Service::query()
+            ->where('is_active', true)
+            ->with(['category', 'thumbnail', 'slugs'])
+            ->orderByDesc('is_featured')
+            ->orderBy('sort_order')
+            ->take(6)
+            ->get();
+        $homeServices->each(function (Service $service, int $index) use ($projectFallbackImages): void {
+            $service->setAttribute(
+                'card_image',
+                $service->thumbnail?->url
+                    ?: $service->getFirstMediaUrl('thumbnail')
+                    ?: $projectFallbackImages[$index % count($projectFallbackImages)],
+            );
+        });
+        $homeVideos = Project::query()
+            ->visibleOnSite()
+            ->whereNotNull('video_url')
+            ->where('video_url', '<>', '')
+            ->with(['cover', 'media', 'slugs'])
+            ->orderByDesc('is_featured')
+            ->orderBy('sort_order')
+            ->latest('published_at')
+            ->take(6)
+            ->get()
+            ->map(function (Project $project, int $index) use ($projectFallbackImages): array {
+                return [
+                    'title' => $project->getTranslation('name', 'vi'),
+                    'summary' => $project->getTranslation('summary', 'vi'),
+                    'thumbnail' => $project->cover?->url
+                        ?: $project->getFirstMediaUrl('cover')
+                        ?: $projectFallbackImages[$index % count($projectFallbackImages)],
+                    'url' => $project->video_url,
+                ];
+            });
         $projectGroups = collect(['all' => $homeProjects]);
         $projectFilters = $homeProjects
             ->groupBy(fn (Project $project): string => $project->category?->getSlug('vi') ?: 'other')
@@ -106,13 +204,18 @@ class HomeController extends FrontendController
         $pricingPlans = Schema::hasTable('pricing_plans')
             ? PricingPlan::query()->where('is_active', true)->orderByDesc('is_featured')->orderBy('sort_order')->get()
             : collect();
-        $homepageTitle = trim((string) ($website['seo_title'] ?? '')) ?: 'THT Media | Giải pháp truyền thông và sản xuất nội dung';
-        $homepageDescription = trim((string) ($website['seo_description'] ?? '')) ?: 'THT Media đồng hành cùng doanh nghiệp từ ý tưởng đến sản phẩm truyền thông: phim doanh nghiệp, nhiếp ảnh, website, marketing và sự kiện.';
+        $homepageTitle = trim((string) ($website['seo_title'] ?? '')) ?: 'ProDesCons | Thiết kế và thi công nhà ở';
+        $homepageDescription = trim((string) ($website['seo_description'] ?? '')) ?: 'ProDesCons tư vấn, thiết kế, thi công và cải tạo nhà ở với phạm vi công việc, vật tư và tiến độ rõ ràng.';
+        $websiteName = trim((string) ($website['name'] ?? '')) ?: 'ProDesCons';
+        $companyName = trim((string) ($website['company'] ?? '')) ?: $websiteName;
 
         return view('frontend.home', [
             'heroSlider' => $heroSlider,
-            'newsItems' => $newsItems,
+            'homeNewsCategories' => $homeNewsCategories,
             'homeProjects' => $homeProjects,
+            'homeHeroSlides' => $homeHeroSlides,
+            'homeServices' => $homeServices,
+            'homeVideos' => $homeVideos,
             'projectGroups' => $projectGroups,
             'projectFilters' => $projectFilters,
             'featuredClients' => $featuredClients,
@@ -128,12 +231,18 @@ class HomeController extends FrontendController
             'homepageStats' => $homepageStats,
             'homepageReasons' => $homepageReasons,
             'homepageReasonIcons' => $homepageReasonIcons,
+            'homepageProcess' => $homepageProcess,
             'homepageAboutTitle' => $homepageAboutTitle,
             'homepageAboutText' => $homepageAboutText,
             'homepageAboutSupportingText' => $homepageAboutSupportingText,
             'homepageAboutImage' => $homepageAboutImage,
             'homepageTitle' => $homepageTitle,
             'homepageDescription' => $homepageDescription,
+            'websiteName' => $websiteName,
+            'companyName' => $companyName,
+            'companyProfileUrl' => asset('assets/documents/prodescons-profile.pdf'),
+            'homepageWhyBackground' => asset('assets/images/prodescons/why-prodescons-background.png'),
+            'homepageContactBackground' => asset('assets/images/prodescons/contact-prodescons-background.png'),
             'homepageSchema' => SchemaMarkup::homepage(
                 $website,
                 $siteAssets?->getFirstMediaUrl('logo'),

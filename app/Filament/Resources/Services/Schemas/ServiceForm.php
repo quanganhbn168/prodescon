@@ -135,7 +135,7 @@ class ServiceForm
                                     ->searchable()
                                     ->preload(),
                                 Select::make('pricing_plan_ids')
-                                    ->label('Bảng giá áp dụng')
+                                    ->label('Báo giá áp dụng')
                                     ->options(fn (): array => PricingPlan::query()
                                         ->orderByDesc('is_featured')
                                         ->orderBy('sort_order')

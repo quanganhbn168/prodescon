@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>ProDesCons</title>
+  <defs>
+    <linearGradient id="prodescons-blue" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#55bee9"/>
+      <stop offset="1" stop-color="#1267b2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="#102b52"/>
+  <path d="M16 14h18.7c9.2 0 15.3 5 15.3 13.1 0 8.3-6.2 13.4-15.4 13.4H26v10H16V14Zm10 8.3v10.1h8.3c3.4 0 5.6-1.8 5.6-5.1 0-3.2-2.2-5-5.6-5H26Z" fill="url(#prodescons-blue)"/>
+  <path d="M16 14h9.8v36.5H16z" fill="#e6354b" opacity=".9"/>
+</svg>

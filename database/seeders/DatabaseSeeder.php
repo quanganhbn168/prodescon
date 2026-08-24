@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\SiteAsset;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -14,7 +13,7 @@ class DatabaseSeeder extends Seeder
     {
         $seeders = [
             RoleAndPermissionSeeder::class,
-            ThtMediaFoundationSeeder::class,
+            ProdesconsFoundationSeeder::class,
         ];
 
         $seeders[] = app()->environment('testing')
@@ -22,7 +21,5 @@ class DatabaseSeeder extends Seeder
             : UserSeeder::class;
 
         $this->call($seeders);
-
-        SiteAsset::current();
     }
 }

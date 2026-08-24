@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yêu cầu tư vấn mới</title>
 </head>
-<body style="margin:0;background:#f5f8f4;color:#1f2b25;font-family:Arial,sans-serif;line-height:1.6;">
-    <div style="max-width:680px;margin:32px auto;padding:28px;background:#fff;border:1px solid #e4ece2;border-radius:16px;">
-        <p style="margin:0 0 8px;color:#247138;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">THT Media</p>
+<body style="margin:0;background:#f6faff;color:#15304e;font-family:Arial,sans-serif;line-height:1.6;">
+    <div style="max-width:680px;margin:32px auto;padding:28px;background:#fff;border:1px solid #d8e4f0;border-radius:16px;">
+        <p style="margin:0 0 8px;color:#1267b2;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;">ProDesCons</p>
         <h1 style="margin:0 0 24px;font-size:24px;line-height:1.25;">Có yêu cầu tư vấn mới</h1>
 
         <table style="width:100%;border-collapse:collapse;font-size:14px;">

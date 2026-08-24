@@ -19,8 +19,8 @@ class PricingPlansTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')->label('Tên gói')->searchable()->sortable(),
-                TextColumn::make('price')->label('Mức giá')->placeholder('Liên hệ'),
+                TextColumn::make('name')->label('Hạng mục')->searchable()->sortable(),
+                TextColumn::make('price')->label('Mức tham khảo')->placeholder('Khảo sát để báo giá'),
                 ToggleColumn::make('is_featured')->label('Nổi bật'),
                 ToggleColumn::make('is_active')->label('Hiển thị'),
                 TextColumn::make('sort_order')->label('Thứ tự')->numeric()->sortable(),

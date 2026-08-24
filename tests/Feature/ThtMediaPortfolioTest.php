@@ -20,14 +20,13 @@ class ThtMediaPortfolioTest extends TestCase
 
         $service = Service::query()->orderBy('sort_order')->firstOrFail();
         $project = Project::query()->firstOrFail();
-        $client = Client::query()->firstOrFail();
         $serviceCategory = $service->category()->firstOrFail();
-        $projectCategory = $project->category()->firstOrFail();
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Dịch vụ truyền thông - media toàn diện')
-            ->assertSee('Gửi yêu cầu tư vấn');
+            ->assertSee('Dự án')
+            ->assertSee('Đối tác và khách hàng.')
+            ->assertSee('Nhận báo giá tham khảo');
         $this->assertSame($outputBufferLevel, ob_get_level(), 'Trang chủ để lại output buffer chưa đóng.');
 
         $this->get(route('services.index'))->assertOk()->assertSee($service->getTranslation('name', 'vi'));
@@ -42,23 +41,22 @@ class ThtMediaPortfolioTest extends TestCase
             ->assertSee($service->getTranslation('name', 'vi'));
         $this->get(route('services.show', $service->getSlug('vi')))
             ->assertOk()
-            ->assertSee('Dịch vụ này giải quyết điều gì?')
-            ->assertSee('Dự án liên quan');
+            ->assertSee('Dịch vụ này giải quyết điều gì?');
         $this->assertSame($outputBufferLevel, ob_get_level(), 'Trang chi tiết dịch vụ để lại output buffer chưa đóng.');
 
         $this->get(route('projects.index'))->assertOk()->assertSee($project->getTranslation('name', 'vi'));
         $this->assertSame($outputBufferLevel, ob_get_level(), 'Trang danh sách dự án để lại output buffer chưa đóng.');
-        $this->get(route('projects.show', $projectCategory->getSlug('vi')))
+        $this->get(route('projects.index', ['category' => $project->category->getSlug('vi')]))
             ->assertOk()
-            ->assertSee($projectCategory->getTranslation('name', 'vi'))
             ->assertSee($project->getTranslation('name', 'vi'));
         $this->get(route('projects.show', $project->getSlug('vi')))
             ->assertOk()
             ->assertSee('Bối cảnh và yêu cầu')
-            ->assertSee('Giải pháp của THT Media')
-            ->assertSee($client->getTranslation('name', 'vi'));
+            ->assertSee('Phương án ProDesCons đề xuất')
+            ->assertSee('Mẫu tham khảo');
         $this->assertSame($outputBufferLevel, ob_get_level(), 'Trang chi tiết dự án để lại output buffer chưa đóng.');
 
+        $client = Client::query()->orderBy('sort_order')->firstOrFail();
         $this->get(route('clients.index'))->assertOk()->assertSee($client->getTranslation('name', 'vi'));
         $this->assertSame($outputBufferLevel, ob_get_level(), 'Trang khách hàng để lại output buffer chưa đóng.');
         $this->get(route('contact'))->assertOk()->assertSee('Cùng làm rõ nhu cầu trước khi bắt đầu');

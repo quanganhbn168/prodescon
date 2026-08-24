@@ -24,6 +24,17 @@ if (typeof window !== 'undefined') {
   };
 
   ready(() => {
+    try {
+      window.GLightbox?.({
+        selector: '#home-videos .glightbox',
+        touchNavigation: true,
+        autoplayVideos: true,
+        loop: true,
+      });
+    } catch {
+      // The shared navigation controls still need to initialise if video lightbox setup fails.
+    }
+
     const mobileMenu = document.querySelector('[data-mobile-menu]');
     const mobileMenuPanel = mobileMenu?.querySelector('[data-mobile-menu-panel]');
     const mobileMenuBackdrop = mobileMenu?.querySelector('[data-mobile-menu-backdrop]');
@@ -95,19 +106,21 @@ if (typeof window !== 'undefined') {
 
     const hero = document.querySelector('[data-home-hero-swiper]');
     if (hero && window.Swiper) {
+      const slideCount = Number(hero.dataset.slideCount || 0);
+      const heroPagination = hero.querySelector('.swiper-pagination');
+      const heroPrevious = hero.querySelector('.home-hero-prev');
+      const heroNext = hero.querySelector('.home-hero-next');
+
       new window.Swiper(hero, {
-        loop: Number(hero.dataset.slideCount || 0) > 1,
+        loop: slideCount > 1,
         autoHeight: true,
         speed: 700,
-        autoplay: Number(hero.dataset.slideCount || 0) > 1 ? { delay: 6000, disableOnInteraction: false } : false,
+        autoplay: slideCount > 1 ? { delay: 6000, disableOnInteraction: false } : false,
         touchStartPreventDefault: false,
         preventClicks: false,
         preventClicksPropagation: false,
-        pagination: { el: hero.querySelector('.swiper-pagination'), clickable: true },
-        navigation: {
-          prevEl: hero.querySelector('.home-hero-prev'),
-          nextEl: hero.querySelector('.home-hero-next'),
-        },
+        pagination: heroPagination ? { el: heroPagination, clickable: true } : undefined,
+        navigation: heroPrevious && heroNext ? { prevEl: heroPrevious, nextEl: heroNext } : undefined,
       });
     }
 
@@ -180,10 +193,6 @@ if (typeof window !== 'undefined') {
         });
       });
     });
-
-    if (window.GLightbox) {
-      window.GLightbox({ selector: '.glightbox' });
-    }
 
     const siteHeader = document.querySelector('[data-site-header]');
     const desktopHeader = window.matchMedia('(min-width: 992px)');

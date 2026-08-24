@@ -359,7 +359,7 @@ class ManageSettings extends Page
                             'services' => 'Dịch vụ',
                             'projects' => 'Dự án',
                             'featured_case' => 'Case study nổi bật',
-                            'reasons' => 'Lý do chọn THT Media',
+                            'reasons' => 'Lý do chọn ProDesCons',
                             'process' => 'Quy trình',
                             'clients' => 'Khách hàng và đối tác',
                             'capacity' => 'Năng lực triển khai',
@@ -386,7 +386,7 @@ class ManageSettings extends Page
                 ->schema([
                     $this->identityUpload('about_image', 'Ảnh phần Về chúng tôi'),
                     TextInput::make('homepage_about_title.vi')
-                        ->label('Tiêu đề')
+                        ->label('Nhãn nhỏ phía trên tên công ty')
                         ->required()
                         ->columnSpanFull(),
                     Textarea::make('homepage_about_text.vi')
@@ -421,6 +421,9 @@ class ManageSettings extends Page
                                     'fa-solid fa-calendar-check' => 'Lịch / kinh nghiệm',
                                     'fa-solid fa-users' => 'Khách hàng',
                                     'fa-solid fa-film' => 'Dự án / video',
+                                    'fa-solid fa-building' => 'Dự án xây dựng',
+                                    'fa-solid fa-compass-drafting' => 'Mẫu nhà đẹp',
+                                    'fa-solid fa-screwdriver-wrench' => 'Dịch vụ',
                                     'fa-solid fa-handshake' => 'Đồng hành',
                                     'fa-solid fa-chart-line' => 'Tăng trưởng',
                                 ])
@@ -456,7 +459,7 @@ class ManageSettings extends Page
         return [
             Section::make('Thông tin doanh nghiệp')
                 ->icon(Heroicon::OutlinedBuildingOffice2)
-                ->description('Thông tin cơ bản dùng trong nhận diện và nội dung chung của THT Media VN.')
+                ->description('Thông tin cơ bản dùng trong nhận diện và nội dung chung của ProDesCons.')
                 ->schema([
                     TextInput::make('company_name')
                         ->label('Tên doanh nghiệp')

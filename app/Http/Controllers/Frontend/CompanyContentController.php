@@ -48,7 +48,7 @@ class CompanyContentController extends FrontendController
                 'image' => array_values(array_filter([$shareImage, $banner, $image])),
                 'datePublished' => ($content->published_at ?: $content->created_at)?->toIso8601String(),
                 'dateModified' => $content->updated_at?->toIso8601String(),
-                'publisher' => config('app.name', 'THT Media VN'),
+                'publisher' => config('app.name', 'ProDesCons'),
             ]),
         ]);
     }

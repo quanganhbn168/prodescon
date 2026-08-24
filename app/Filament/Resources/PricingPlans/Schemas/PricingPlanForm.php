@@ -13,23 +13,23 @@ class PricingPlanForm
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
-            Section::make('Thông tin gói dịch vụ')
+            Section::make('Thông tin báo giá')
                 ->icon('heroicon-o-tag')
                 ->schema([
                     TextInput::make('name')
-                        ->label('Tên gói')
+                        ->label('Tên hạng mục')
                         ->required()
                         ->maxLength(160),
                     TextInput::make('price')
-                        ->label('Mức giá hiển thị')
-                        ->placeholder('Liên hệ'),
+                        ->label('Mức tham khảo')
+                        ->placeholder('Khảo sát để báo giá'),
                     Textarea::make('summary')
                         ->label('Mô tả ngắn')
                         ->rows(3)
                         ->columnSpanFull(),
                     TextInput::make('price_note')
-                        ->label('Ghi chú giá')
-                        ->placeholder('Ví dụ: theo tháng hoặc theo phạm vi'),
+                        ->label('Ghi chú báo giá')
+                        ->placeholder('Ví dụ: phụ thuộc diện tích và vật tư'),
                     Textarea::make('features')
                         ->label('Hạng mục bao gồm')
                         ->helperText('Mỗi hạng mục nhập trên một dòng.')
@@ -49,7 +49,7 @@ class PricingPlanForm
                         ->default(0)
                         ->required(),
                     Toggle::make('is_featured')
-                        ->label('Gói nổi bật'),
+                        ->label('Hạng mục nổi bật'),
                     Toggle::make('is_active')
                         ->label('Đang hiển thị')
                         ->default(true),

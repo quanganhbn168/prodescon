@@ -18,6 +18,7 @@ class CompanyContent extends Model implements HasMedia
     public const TYPES = [
         'article' => 'Bài viết công ty',
         'team' => 'Đội ngũ',
+        'management' => 'Ban quản lý',
         'facility' => 'Cơ sở vật chất',
         'faq' => 'Câu hỏi thường gặp',
     ];
